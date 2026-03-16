@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apex OF Chat Solutions — 24/7 AI-driven live chat agents and lead qualification services that turn every website visitor into a qualified lead." />
+  <meta name="keywords" content="live chat, AI chat agents, lead qualification, 24/7 chat support, SMS text-to-chat, chat solutions" />
+  <meta property="og:title" content="Apex OF Chat Solutions" />
+  <meta property="og:description" content="Turn Every Visitor Into a Qualified Lead with 24/7 AI-driven live chat." />
+  <meta property="og:type" content="website" />
+  <title>Apex OF Chat Solutions — Turn Visitors Into Qualified Leads</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Animate.css CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    /* ─── Tailwind custom config ─── */
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50:  '#eefbf3',
+              100: '#d5f5e3',
+              200: '#aeebc9',
+              300: '#79d9a9',
+              400: '#42c082',
+              500: '#1fa465',
+              600: '#128451',
+              700: '#0e6a43',
+              800: '#0d5537',
+              900: '#0b452e',
+              950: '#052719',
+            },
+            apex: {
+              dark:  '#0a0f1a',
+              card:  '#111827',
+              border:'#1f2937',
+            }
+          },
+          backgroundImage: {
+            'hero-gradient': 'linear-gradient(135deg, #0a0f1a 0%, #0d1f30 40%, #0a1a10 100%)',
+            'card-gradient': 'linear-gradient(135deg, #111827 0%, #0f1f17 100%)',
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ─── Global base ─── */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0f1a;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* ─── Smooth scroll offset for fixed nav ─── */
+    html { scroll-padding-top: 72px; }
+
+    /* ─── Glowing green accent line ─── */
+    .accent-line {
+      background: linear-gradient(90deg, #1fa465, #42c082, #1fa465);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ─── Hero mesh background pattern ─── */
+    .hero-mesh {
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(31,164,101,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(66,192,130,0.10) 0%, transparent 45%),
+        radial-gradient(circle at 60% 80%, rgba(13,87,55,0.12) 0%, transparent 40%);
+    }
+
+    /* ─── Grid dot pattern overlay ─── */
+    .dot-grid {
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* ─── Card hover glow ─── */
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(31,164,101,0.15);
+      border-color: rgba(31,164,101,0.4);
+    }
+
+    /* ─── Stat counter animation ─── */
+    .stat-number { display: inline-block; }
+
+    /* ─── Navbar blur ─── */
+    .navbar-glass {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10,15,26,0.85);
+      border-bottom: 1px solid rgba(31,164,101,0.12);
+    }
+
+    /* ─── Gradient text ─── */
+    .gradient-text {
+      background: linear-gradient(135deg, #42c082 0%, #1fa465 50%, #79d9a9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Button primary ─── */
+    .btn-primary {
+      background: linear-gradient(135deg, #1fa465, #128451);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 24px rgba(31,164,101,0.35);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #22b870, #1a9a60);
+      box-shadow: 0 8px 32px rgba(31,164,101,0.50);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Button ghost ─── */
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(31,164,101,0.5);
+      background: rgba(31,164,101,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Floating chat widget ─── */
+    .chat-widget {
+      box-shadow: 0 24px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(31,164,101,0.15);
+      transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .chat-widget.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    .chat-widget.closed {
+      transform: scale(0.85) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ─── Typing dots ─── */
+    .typing-dot {
+      animation: typingDot 1.4s infinite;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #42c082;
+      display: inline-block;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingDot {
+      0%, 80%, 100% { transform: scale(1); opacity: 0.4; }
+      40% { transform: scale(1.2); opacity: 1; }
+    }
+
+    /* ─── Scroll-reveal hidden state ─── */
+    .reveal { opacity: 0; transition: opacity 0.1s; }
+    .reveal.animated { opacity: 1; }
+
+    /* ─── Progress bar ─── */
+    @keyframes growBar {
+      from { width: 0; }
+    }
+
+    /* ─── Mobile menu ─── */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* ─── Testimonial card ─── */
+    .testimonial-card {
+      background: linear-gradient(135deg, #111827, #0f1a12);
+    }
+
+    /* ─── Footer gradient top ─── */
+    .footer-top-glow {
+      background: linear-gradient(180deg, rgba(31,164,101,0.04) 0%, transparent 100%);
+    }
+  </style>
+</head>
+
+<body class="dark">
+
+  <!-- ═══════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════ -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 navbar-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-18">
+
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:shadow-brand-500/50 transition-shadow">
+            <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="font-bold text-white text-lg tracking-tight">
+            Apex <span class="gradient-text">OF</span> Chat
+          </span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-7">
+          <a href="#features" class="text-slate-400 hover:text-white text-sm font-medium transition-colors">Features</a>
+          <a href="#why-us" class="text-slate-400 hover:text-white text-sm font-medium transition-colors">Why Us</a>
+          <a href="#how-it-works" class="text-slate-400 hover:text-white text-sm font-medium transition-colors">How It Works</a>
+          <a href="#testimonials" class="text-slate-400 hover:text-white text-sm font-medium transition-colors">Reviews</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="https://calendly.com/apexrevenuesystem/30min" target="_blank" rel="noopener" class="btn-primary text-white font-semibold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            Schedule Appointment Now
+          </a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button id="hamburger" aria-label="Toggle Menu" class="md:hidden text-slate-300 hover:text-white p-2 rounded-lg hover:bg-white/5 transition">
+          <i data-lucide="menu" class="w-6 h-6" id="hamburger-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden border-t border-apex-border">
+      <div class="px-4 py-4 space-y-1">
+        <a href="#features" class="mobile-link block text-slate-300 hover:text-white hover:bg-white/5 px-4 py-3 rounded-lg font-medium transition">Features</a>
+        <a href="#why-us" class="mobile-link block text-slate-300 hover:text-white hover:bg-white/5 px-4 py-3 rounded-lg font-medium transition">Why Us</a>
+        <a href="#how-it-works" class="mobile-link block text-slate-300 hover:text-white hover:bg-white/5 px-4 py-3 rounded-lg font-medium transition">How It Works</a>
+        <a href="#testimonials" class="mobile-link block text-slate-300 hover:text-white hover:bg-white/5 px-4 py-3 rounded-lg font-medium transition">Reviews</a>
+        <div class="pt-3 border-t border-apex-border">
+          <a href="https://calendly.com/apexrevenuesystem/30min" target="_blank" rel="noopener" class="btn-primary flex items-center justify-center gap-2 text-white font-semibold text-sm px-5 py-3 rounded-xl">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            Schedule Appointment Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════════ -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center hero-mesh dot-grid overflow-hidden pt-16">
+
+    <!-- Decorative blobs -->
+    <div class="absolute top-0 left-0 w-full h-1 accent-line"></div>
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-brand-400/8 rounded-full blur-3xl animate-pulse-slow" style="animation-delay:1.5s"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 xl:gap-16 items-center py-16 md:py-24">
+
+        <!-- Hero Text -->
+        <div class="text-center lg:text-left">
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 mb-6 animate__animated animate__fadeInDown">
+            <span class="w-2 h-2 bg-brand-400 rounded-full animate-pulse"></span>
+            <span class="text-brand-300 text-sm font-medium">Trusted by 100+ Models worldwide</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.05] tracking-tight mb-6 animate__animated animate__fadeInUp">
+            <span class="text-white">Apex OF Chat Solutions:</span>
+            <br class="hidden sm:block" />
+            <span class="gradient-text">Turn Every Visitor</span>
+            <br />
+            <span class="text-white">Into a Qualified Lead.</span>
+          </h1>
+
+          <!-- Sub-headline -->
+          <p class="text-slate-400 text-lg md:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 animate__animated animate__fadeInUp" style="animation-delay:0.15s">
+            Our 24/7 AI-powered chat agents qualify your leads, book appointments, and engage every visitor — so you never miss a sale, even while you sleep.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate__animated animate__fadeInUp" style="animation-delay:0.3s">
+            <a href="https://calendly.com/apexrevenuesystem/30min" target="_blank" rel="noopener" class="btn-primary text-white font-bold text-base px-8 py-4 rounded-2xl flex items-center justify-center gap-2">
+              <i data-lucide="calendar" class="w-5 h-5"></i>
+              Schedule Appointment Now
+            </a>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="mt-10 flex flex-wrap gap-6 justify-center lg:justify-start animate__animated animate__fadeIn" style="animation-delay:0.5s">
+            <div class="flex items-center gap-2 text-slate-500 text-sm">
+              <i data-lucide="shield-check" class="w-4 h-4 text-brand-400"></i>
+              No credit card required
+            </div>
+            <div class="flex items-center gap-2 text-slate-500 text-sm">
+              <i data-lucide="zap" class="w-4 h-4 text-brand-400"></i>
+              Live in 24 hours
+            </div>
+            <div class="flex items-center gap-2 text-slate-500 text-sm">
+              <i data-lucide="lock" class="w-4 h-4 text-brand-400"></i>
+              GDPR compliant
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Chat Mockup -->
+        <div class="relative flex justify-center animate__animated animate__fadeInRight" style="animation-delay:0.2s">
+          <div class="relative w-full max-w-md">
+
+            <!-- Glow ring -->
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-500/20 to-transparent rounded-3xl blur-2xl scale-110"></div>
+
+            <!-- Chat window -->
+            <div class="relative bg-apex-card border border-apex-border rounded-3xl overflow-hidden shadow-2xl shadow-black/60">
+
+              <!-- Chat header -->
+              <div class="flex items-center gap-3 px-5 py-4 bg-gradient-to-r from-brand-700/40 to-brand-600/20 border-b border-apex-border">
+                <div class="relative">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center">
+                    <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                  </div>
+                  <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 border-2 border-apex-card rounded-full"></span>
+                </div>
+                <div>
+                  <p class="text-white font-semibold text-sm">Apex Chat Agent</p>
+                  <p class="text-brand-400 text-xs">Online • Typically replies instantly</p>
+                </div>
+                <div class="ml-auto flex gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-red-500/70"></span>
+                  <span class="w-3 h-3 rounded-full bg-yellow-500/70"></span>
+                  <span class="w-3 h-3 rounded-full bg-green-500/70"></span>
+                </div>
+              </div>
+
+              <!-- Messages -->
+              <div class="p-5 space-y-4 min-h-[260px]">
+                <!-- Agent message -->
+                <div class="flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-full bg-brand-600/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="bot" class="w-4 h-4 text-brand-400"></i>
+                  </div>
+                  <div class="bg-slate-800 text-slate-200 text-sm px-4 py-3 rounded-2xl rounded-tl-sm max-w-xs leading-relaxed">
+                    Hi there! 👋 I'm your Apex chat agent. What brings you to our site today?
+                  </div>
+                </div>
+
+                <!-- User message -->
+                <div class="flex items-start gap-3 justify-end">
+                  <div class="bg-brand-600/80 text-white text-sm px-4 py-3 rounded-2xl rounded-tr-sm max-w-xs leading-relaxed">
+                    I'm interested in learning about your lead qualification service.
+                  </div>
+                  <div class="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="user" class="w-4 h-4 text-slate-400"></i>
+                  </div>
+                </div>
+
+                <!-- Agent response -->
+                <div class="flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-full bg-brand-600/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="bot" class="w-4 h-4 text-brand-400"></i>
+                  </div>
+                  <div class="bg-slate-800 text-slate-200 text-sm px-4 py-3 rounded-2xl rounded-tl-sm max-w-xs leading-relaxed">
+                    Perfect! We can increase your lead conversion by <strong class="text-brand-400">40%</strong>. Can I get your email to schedule a free demo?
+                  </div>
+                </div>
+
+                <!-- Typing indicator -->
+                <div class="flex items-center gap-3">
+                  <div class="w-7 h-7 rounded-full bg-brand-600/40 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="bot" class="w-4 h-4 text-brand-400"></i>
+                  </div>
+                  <div class="bg-slate-800 px-4 py-3 rounded-2xl rounded-tl-sm flex items-center gap-1.5">
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Input bar -->
+              <div class="px-4 py-4 border-t border-apex-border flex items-center gap-3">
+                <div class="flex-1 bg-slate-800 rounded-xl px-4 py-2.5 text-slate-500 text-sm cursor-text">
+                  Type a message...
+                </div>
+                <button class="w-9 h-9 bg-brand-500 hover:bg-brand-400 transition rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="send" class="w-4 h-4 text-white"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating stat card -->
+            <div class="absolute -top-4 -right-4 bg-apex-card border border-brand-500/30 rounded-2xl px-4 py-3 shadow-xl animate-float">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-500/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="trending-up" class="w-4 h-4 text-brand-400"></i>
+                </div>
+                <div>
+                  <p class="text-white font-bold text-base leading-none">+40%</p>
+                  <p class="text-slate-500 text-xs mt-0.5">Lead Conversion</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating notification -->
+            <div class="absolute -bottom-4 -left-4 bg-apex-card border border-apex-border rounded-2xl px-4 py-3 shadow-xl" style="animation: float 3s ease-in-out infinite; animation-delay:1s">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 bg-green-500/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                </div>
+                <div>
+                  <p class="text-white font-semibold text-sm leading-none">Lead Qualified!</p>
+                  <p class="text-slate-500 text-xs mt-0.5">2 seconds ago</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Social proof logos -->
+      <div class="pb-12 text-center reveal">
+        <p class="text-slate-600 text-sm mb-6 uppercase tracking-widest font-medium">Trusted by industry leaders</p>
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-14 opacity-40">
+          <!-- Placeholder company names as text logos -->
+          <span class="text-slate-300 font-bold text-lg tracking-tight">NEXUS</span>
+          <span class="text-slate-300 font-bold text-lg tracking-tight">VERITAS</span>
+          <span class="text-slate-300 font-bold text-lg tracking-tight">CALDWELL</span>
+          <span class="text-slate-300 font-bold text-lg tracking-tight">PRIMETECH</span>
+          <span class="text-slate-300 font-bold text-lg tracking-tight">ORION</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       FEATURES GRID
+  ═══════════════════════════════════════════════ -->
+  <section id="features" class="py-24 bg-apex-dark relative">
+    <div class="absolute inset-0 dot-grid opacity-30"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 mb-4">
+          <i data-lucide="layers" class="w-4 h-4 text-brand-400"></i>
+          <span class="text-brand-300 text-sm font-medium">Everything You Need</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
+          Powerful Features Built for
+          <span class="gradient-text">Growth</span>
+        </h2>
+        <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+          From 24/7 human chatters to fan retention strategies, our service covers every touchpoint in your OnlyFans revenue journey.
+        </p>
+      </div>
+
+      <!-- Features grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Feature 1: 24/7 Managed Chat -->
+        <div class="reveal bg-apex-card border border-apex-border rounded-2xl p-6 card-hover">
+          <div class="w-12 h-12 bg-brand-500/15 rounded-xl flex items-center justify-center mb-5">
+            <i data-lucide="clock" class="w-6 h-6 text-brand-400"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg mb-3">24/7 Managed Chat</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Real human chatters available around the clock — every message is handled personally. Never let a fan go unanswered, no matter the time of day.
+          </p>
+          <div class="mt-5 flex items-center gap-2 text-brand-400 text-sm font-medium">
+            <span>Always online</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Feature 2: Industry-Trained Agents -->
+        <div class="reveal bg-apex-card border border-apex-border rounded-2xl p-6 card-hover">
+          <div class="w-12 h-12 bg-purple-500/15 rounded-xl flex items-center justify-center mb-5">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-purple-400"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg mb-3">Human-Only Agents</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Every message is answered by a real person — never a bot. Our agents are trained to respond in a natural, engaging, human way that keeps fans coming back.
+          </p>
+          <div class="mt-5 flex items-center gap-2 text-purple-400 text-sm font-medium">
+            <span>100% human responses</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Feature 3: AI Smart Scheduling -->
+        <div class="reveal bg-apex-card border border-apex-border rounded-2xl p-6 card-hover">
+          <div class="w-12 h-12 bg-blue-500/15 rounded-xl flex items-center justify-center mb-5">
+            <i data-lucide="calendar-check" class="w-6 h-6 text-blue-400"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg mb-3">AI Smart Scheduling</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Let AI book appointments directly into your calendar. Integrated with Google, Outlook, and Calendly — zero back-and-forth required.
+          </p>
+          <div class="mt-5 flex items-center gap-2 text-blue-400 text-sm font-medium">
+            <span>Automatic booking</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Feature 4: SMS Text-to-Chat -->
+        <div class="reveal bg-apex-card border border-apex-border rounded-2xl p-6 card-hover">
+          <div class="w-12 h-12 bg-orange-500/15 rounded-xl flex items-center justify-center mb-5">
+            <i data-lucide="message-square" class="w-6 h-6 text-orange-400"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg mb-3">SMS Text-to-Chat</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Capture leads via text message. Our SMS gateway lets customers text-in and get an immediate AI response — meeting them where they already are.
+          </p>
+          <div class="mt-5 flex items-center gap-2 text-orange-400 text-sm font-medium">
+            <span>Mobile-first reach</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Feature row 2: Extended features -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+
+        <div class="reveal bg-apex-card border border-apex-border rounded-2xl p-6 card-hover flex gap-5">
+          <div class="w-12 h-12 bg-yellow-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i data-lucide="shield" class="w-6 h-6 text-yellow-400"></i>
+          </div>
+          <div>
+            <h3 class="text-white font-bold text-base mb-2">Privacy & Discretion</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">All chatters sign strict NDAs. Your account details, content, and fan data are kept 100% confidential — always.</p>
+          </div>
+        </div>
+
+        <div class="reveal bg-apex-card border border-apex-border rounded-2xl p-6 card-hover flex gap-5">
+          <div class="w-12 h-12 bg-pink-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i data-lucide="trending-up" class="w-6 h-6 text-pink-400"></i>
+          </div>
+          <div>
+            <h3 class="text-white font-bold text-base mb-2">PPV & Upsell Strategy</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Our chatters are trained in proven upsell techniques — turning casual fans into big spenders through natural conversation.</p>
+          </div>
+        </div>
+
+        <div class="reveal bg-apex-card border border-apex-border rounded-2xl p-6 card-hover flex gap-5">
+          <div class="w-12 h-12 bg-cyan-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i data-lucide="repeat" class="w-6 h-6 text-cyan-400"></i>
+          </div>
+          <div>
+            <h3 class="text-white font-bold text-base mb-2">Subscriber Retention</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">We engage fans before their renewal date to reduce churn and maximise your monthly recurring subscription income.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       WHY US — STATS & BENEFITS
+  ═══════════════════════════════════════════════ -->
+  <section id="why-us" class="py-24 relative overflow-hidden">
+
+    <!-- Background gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-apex-dark via-[#0a1a0e] to-apex-dark"></div>
+    <div class="absolute top-0 left-0 right-0 h-px accent-line opacity-30"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Left: Stats panel -->
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 mb-6">
+            <i data-lucide="trophy" class="w-4 h-4 text-brand-400"></i>
+            <span class="text-brand-300 text-sm font-medium">Proven Results</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
+            Why Top Models
+            <span class="gradient-text">Choose Apex</span>
+          </h2>
+
+          <p class="text-slate-400 text-lg mb-10 leading-relaxed">
+            We don't just answer messages — we turn every fan interaction into revenue. Our results speak for themselves.
+          </p>
+
+          <!-- Stats grid -->
+          <div class="grid grid-cols-2 gap-5 mb-10">
+
+            <!-- 40% Lead Gen -->
+            <div class="bg-apex-card border border-brand-500/20 rounded-2xl p-5 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-500 to-brand-400"></div>
+              <p class="text-4xl font-black gradient-text mb-1" data-target="40" data-suffix="%">0%</p>
+              <p class="text-white font-semibold text-sm mb-1">Lead Generation Increase</p>
+              <p class="text-slate-500 text-xs">Average across all clients</p>
+              <!-- Progress bar -->
+              <div class="mt-3 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full" style="width:40%; animation: growBar 1.5s ease-out forwards;"></div>
+              </div>
+            </div>
+
+            <!-- 3x Response Rate -->
+            <div class="bg-apex-card border border-purple-500/20 rounded-2xl p-5 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-500 to-purple-400"></div>
+              <p class="text-4xl font-black text-purple-400 mb-1" data-target="3" data-suffix="x">0x</p>
+              <p class="text-white font-semibold text-sm mb-1">Faster Response Time</p>
+              <p class="text-slate-500 text-xs">vs. traditional support</p>
+              <div class="mt-3 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-purple-500 to-purple-400 rounded-full" style="width:75%; animation: growBar 1.5s ease-out 0.2s forwards; width:0"></div>
+              </div>
+            </div>
+
+            <!-- 98% satisfaction -->
+            <div class="bg-apex-card border border-blue-500/20 rounded-2xl p-5 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-500 to-blue-400"></div>
+              <p class="text-4xl font-black text-blue-400 mb-1" data-target="98" data-suffix="%">0%</p>
+              <p class="text-white font-semibold text-sm mb-1">Customer Satisfaction</p>
+              <p class="text-slate-500 text-xs">Based on post-chat surveys</p>
+              <div class="mt-3 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width:98%; animation: growBar 1.5s ease-out 0.4s forwards; width:0"></div>
+              </div>
+            </div>
+
+            <!-- 1200+ clients -->
+            <div class="bg-apex-card border border-orange-500/20 rounded-2xl p-5 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-400"></div>
+              <p class="text-4xl font-black text-orange-400 mb-1" data-target="1200" data-suffix="+">0+</p>
+              <p class="text-white font-semibold text-sm mb-1">Active Clients</p>
+              <p class="text-slate-500 text-xs">In 12 countries</p>
+              <div class="mt-3 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-orange-500 to-orange-400 rounded-full" style="width:85%; animation: growBar 1.5s ease-out 0.6s forwards; width:0"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Benefit list -->
+        <div class="space-y-5">
+
+          <!-- Benefit item -->
+          <div class="reveal flex gap-4 bg-apex-card border border-apex-border rounded-2xl p-5 card-hover">
+            <div class="w-12 h-12 bg-brand-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i data-lucide="target" class="w-6 h-6 text-brand-400"></i>
+            </div>
+            <div>
+              <h4 class="text-white font-bold mb-1.5">Fan Engagement That Converts</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">Our chatters build genuine connections with your fans, upsell PPV content, and keep subscribers renewing month after month.</p>
+            </div>
+          </div>
+
+          <div class="reveal flex gap-4 bg-apex-card border border-apex-border rounded-2xl p-5 card-hover">
+            <div class="w-12 h-12 bg-purple-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i data-lucide="brain-circuit" class="w-6 h-6 text-purple-400"></i>
+            </div>
+            <div>
+              <h4 class="text-white font-bold mb-1.5">Your Voice, Perfected</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">Our team studies your style, tone, and content so every message sounds like you — fans never suspect a thing.</p>
+            </div>
+          </div>
+
+          <div class="reveal flex gap-4 bg-apex-card border border-apex-border rounded-2xl p-5 card-hover">
+            <div class="w-12 h-12 bg-blue-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i data-lucide="refresh-cw" class="w-6 h-6 text-blue-400"></i>
+            </div>
+            <div>
+              <h4 class="text-white font-bold mb-1.5">Zero Missed Messages</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">While you sleep, travel, or shoot content, our chatters keep every fan conversation active — no DM goes unanswered.</p>
+            </div>
+          </div>
+
+          <div class="reveal flex gap-4 bg-apex-card border border-apex-border rounded-2xl p-5 card-hover">
+            <div class="w-12 h-12 bg-green-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i data-lucide="dollar-sign" class="w-6 h-6 text-green-400"></i>
+            </div>
+            <div>
+              <h4 class="text-white font-bold mb-1.5">More Revenue, Less Effort</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">Models managed by Apex consistently see higher renewal rates and PPV revenue — without spending more hours in the inbox.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       HOW IT WORKS
+  ═══════════════════════════════════════════════ -->
+  <section id="how-it-works" class="py-24 bg-apex-dark relative">
+    <div class="absolute inset-0 dot-grid opacity-20"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 mb-4">
+          <i data-lucide="map" class="w-4 h-4 text-brand-400"></i>
+          <span class="text-brand-300 text-sm font-medium">Simple Setup</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4">
+          Live in <span class="gradient-text">3 Simple Steps</span>
+        </h2>
+        <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+          No technical setup needed. Our team is trained and ready to manage your inbox within 24 hours of onboarding.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 relative">
+
+        <!-- Connector line (desktop) -->
+        <div class="hidden md:block absolute top-14 left-1/3 right-1/3 h-px bg-gradient-to-r from-brand-500/0 via-brand-500/40 to-brand-500/0"></div>
+
+        <!-- Step 1 -->
+        <div class="reveal text-center">
+          <div class="relative inline-flex mb-6">
+            <div class="w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl flex items-center justify-center shadow-lg shadow-brand-500/30">
+              <i data-lucide="code-2" class="w-8 h-8 text-white"></i>
+            </div>
+            <span class="absolute -top-2 -right-2 w-7 h-7 bg-slate-800 border-2 border-brand-500 rounded-full flex items-center justify-center text-brand-400 font-black text-sm">1</span>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3">Schedule Your Onboarding Call</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Book a quick 30-minute call with our team. We learn about your brand, your tone, and exactly how you want fans engaged.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="reveal text-center" style="animation-delay:0.15s">
+          <div class="relative inline-flex mb-6">
+            <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+              <i data-lucide="settings-2" class="w-8 h-8 text-white"></i>
+            </div>
+            <span class="absolute -top-2 -right-2 w-7 h-7 bg-slate-800 border-2 border-purple-500 rounded-full flex items-center justify-center text-purple-400 font-black text-sm">2</span>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3">We Learn Your Voice</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Share your brand personality, fan preferences, and content style. Our team studies your page so every reply sounds authentically like you.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="reveal text-center" style="animation-delay:0.3s">
+          <div class="relative inline-flex mb-6">
+            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+              <i data-lucide="rocket" class="w-8 h-8 text-white"></i>
+            </div>
+            <span class="absolute -top-2 -right-2 w-7 h-7 bg-slate-800 border-2 border-blue-500 rounded-full flex items-center justify-center text-blue-400 font-black text-sm">3</span>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3">Go Live & Grow Revenue</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Our human chatters take over your inbox — engaging fans, upselling PPV content, and maximising earnings around the clock.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ═══════════════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════════════ -->
+  <section id="testimonials" class="py-24 bg-apex-dark relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 mb-4">
+          <i data-lucide="star" class="w-4 h-4 text-yellow-400"></i>
+          <span class="text-brand-300 text-sm font-medium">What Clients Say</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4">
+          Loved by <span class="gradient-text">Models</span> Everywhere
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Testimonial 1 -->
+        <div class="reveal testimonial-card border border-apex-border rounded-2xl p-6 card-hover">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            "My revenue doubled in the first two months. The chatters are warm, genuine, and keep my fans engaged all night — exactly the energy my page needed."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center font-bold text-white text-sm">AL</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Alexis L.</p>
+              <p class="text-slate-500 text-xs">Top 0.5% Creator</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="reveal testimonial-card border border-apex-border rounded-2xl p-6 card-hover" style="animation-delay:0.1s">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            "I was losing so much money leaving DMs on read while I slept. Apex handles everything overnight — fans feel heard and my subscriptions keep growing."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center font-bold text-white text-sm">MR</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Mia R.</p>
+              <p class="text-slate-500 text-xs">Full-Time OnlyFans Creator</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="reveal testimonial-card border border-apex-border rounded-2xl p-6 card-hover" style="animation-delay:0.2s">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            "The team matched my voice perfectly from day one. Fans genuinely can't tell the difference — and my PPV open rates have never been higher."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center font-bold text-white text-sm">JK</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Jade K.</p>
+              <p class="text-slate-500 text-xs">Agency Model, Top 1%</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       SCHEDULE / CTA SECTION
+  ═══════════════════════════════════════════════ -->
+  <section id="contact" class="py-24 relative overflow-hidden">
+    <div class="absolute inset-0 hero-mesh"></div>
+    <div class="absolute inset-0 dot-grid opacity-20"></div>
+    <div class="absolute top-0 left-0 right-0 h-px accent-line opacity-30"></div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="text-center mb-10 reveal">
+        <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 mb-6">
+          <i data-lucide="calendar-check" class="w-4 h-4 text-brand-400"></i>
+          <span class="text-brand-300 text-sm font-medium">Book a Free Consultation</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-5">
+          Ready to <span class="gradient-text">Grow Your Revenue?</span>
+        </h2>
+        <p class="text-slate-400 text-lg leading-relaxed">
+          Schedule a free 15-minute strategy call with our team. We'll show you exactly how Apex Chat can grow your fan revenue — starting this week.
+        </p>
+      </div>
+
+      <!-- Calendly CTA card -->
+      <div class="reveal bg-apex-card border border-brand-500/25 rounded-3xl p-8 md:p-10 shadow-2xl shadow-black/60 text-center relative overflow-hidden">
+        <!-- Top accent line -->
+        <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-500 to-brand-400"></div>
+
+        <!-- Decorative glow -->
+        <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Icon -->
+        <div class="relative inline-flex mb-6">
+          <div class="w-20 h-20 bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl flex items-center justify-center shadow-xl shadow-brand-500/30">
+            <i data-lucide="calendar-clock" class="w-10 h-10 text-white"></i>
+          </div>
+          <span class="absolute -top-2 -right-2 w-7 h-7 bg-green-400 rounded-full flex items-center justify-center">
+            <i data-lucide="check" class="w-4 h-4 text-white"></i>
+          </span>
+        </div>
+
+        <h3 class="text-white font-black text-2xl md:text-3xl mb-3">Book Your Free 15-Min Call</h3>
+        <p class="text-slate-400 text-base mb-8 max-w-md mx-auto leading-relaxed">
+          Pick a time that works for you. No pressure, no obligation — just a real conversation about how we can help your business grow.
+        </p>
+
+        <!-- What to expect bullets -->
+        <div class="grid sm:grid-cols-3 gap-4 mb-10 text-left">
+          <div class="flex items-start gap-3 bg-slate-800/50 rounded-xl p-4">
+            <i data-lucide="target" class="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5"></i>
+            <div>
+              <p class="text-white font-semibold text-sm">Page Review</p>
+              <p class="text-slate-500 text-xs mt-0.5">We assess your current revenue and engagement</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-slate-800/50 rounded-xl p-4">
+            <i data-lucide="bar-chart-3" class="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5"></i>
+            <div>
+              <p class="text-white font-semibold text-sm">Revenue Plan</p>
+              <p class="text-slate-500 text-xs mt-0.5">Custom chat strategy built for your brand</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-slate-800/50 rounded-xl p-4">
+            <i data-lucide="rocket" class="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5"></i>
+            <div>
+              <p class="text-white font-semibold text-sm">Fast Onboarding</p>
+              <p class="text-slate-500 text-xs mt-0.5">Go live with your dedicated team in 24 hours</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calendly CTA button -->
+        <a
+          href="https://calendly.com/apexrevenuesystem/30min"
+          target="_blank"
+          rel="noopener"
+          class="btn-primary inline-flex items-center justify-center gap-3 text-white font-bold text-lg px-10 py-5 rounded-2xl w-full sm:w-auto"
+        >
+          <i data-lucide="calendar" class="w-6 h-6"></i>
+          Schedule Appointment Now
+        </a>
+
+        <p class="text-slate-600 text-sm mt-5">
+          <i data-lucide="lock" class="w-3.5 h-3.5 inline-block align-middle mr-1 mb-0.5"></i>
+          No spam. No credit card. Just a free conversation.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       MEGA FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer class="bg-[#050a12] border-t border-apex-border relative">
+    <div class="footer-top-glow h-1 absolute top-0 left-0 right-0"></div>
+
+    <!-- Footer main -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10">
+
+        <!-- Brand column -->
+        <div class="col-span-2 lg:col-span-2">
+          <!-- Logo -->
+          <a href="#home" class="flex items-center gap-2.5 mb-5 group">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/30">
+              <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="font-bold text-white text-lg tracking-tight">
+              Apex <span class="gradient-text">OF</span> Chat
+            </span>
+          </a>
+          <p class="text-slate-500 text-sm leading-relaxed max-w-xs mb-6">
+            Apex OF Chat Solutions provides 24/7 human chat management for OnlyFans creators — keeping fans engaged, maximising PPV sales, and growing your revenue around the clock.
+          </p>
+
+          <!-- Social icons -->
+          <div class="flex gap-3">
+            <a href="#" aria-label="Twitter/X" class="w-9 h-9 bg-slate-800 hover:bg-brand-500/20 border border-apex-border hover:border-brand-500/30 rounded-lg flex items-center justify-center text-slate-400 hover:text-brand-400 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="w-9 h-9 bg-slate-800 hover:bg-brand-500/20 border border-apex-border hover:border-brand-500/30 rounded-lg flex items-center justify-center text-slate-400 hover:text-brand-400 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="w-9 h-9 bg-slate-800 hover:bg-brand-500/20 border border-apex-border hover:border-brand-500/30 rounded-lg flex items-center justify-center text-slate-400 hover:text-brand-400 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="w-9 h-9 bg-slate-800 hover:bg-brand-500/20 border border-apex-border hover:border-brand-500/30 rounded-lg flex items-center justify-center text-slate-400 hover:text-brand-400 transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#" aria-label="YouTube" class="w-9 h-9 bg-slate-800 hover:bg-brand-500/20 border border-apex-border hover:border-brand-500/30 rounded-lg flex items-center justify-center text-slate-400 hover:text-brand-400 transition">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product -->
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-5 tracking-wide uppercase">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="#features" class="text-slate-500 hover:text-white text-sm transition">Features</a></li>
+            <li><a href="https://calendly.com/apexrevenuesystem/30min" target="_blank" rel="noopener" class="text-slate-500 hover:text-white text-sm transition">Book a Call</a></li>
+            <li><a href="#why-us" class="text-slate-500 hover:text-white text-sm transition">Results</a></li>
+            <li><a href="#testimonials" class="text-slate-500 hover:text-white text-sm transition">Reviews</a></li>
+          </ul>
+        </div>
+
+        <!-- Solutions -->
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-5 tracking-wide uppercase">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#features" class="text-slate-500 hover:text-white text-sm transition">24/7 Chat Management</a></li>
+            <li><a href="#features" class="text-slate-500 hover:text-white text-sm transition">PPV Upselling</a></li>
+            <li><a href="#features" class="text-slate-500 hover:text-white text-sm transition">Subscriber Retention</a></li>
+            <li><a href="#features" class="text-slate-500 hover:text-white text-sm transition">Fan Engagement</a></li>
+            <li><a href="#features" class="text-slate-500 hover:text-white text-sm transition">Revenue Growth</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-5 tracking-wide uppercase">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-slate-500 hover:text-white text-sm transition">About Us</a></li>
+            <li><a href="#" class="text-slate-500 hover:text-white text-sm transition">Blog</a></li>
+            <li><a href="#" class="text-slate-500 hover:text-white text-sm transition">Careers</a></li>
+            <li><a href="#contact" class="text-slate-500 hover:text-white text-sm transition">Contact</a></li>
+            <li><a href="#" class="text-slate-500 hover:text-white text-sm transition">Partners</a></li>
+          </ul>
+
+          <!-- Contact info -->
+          <div class="mt-8 space-y-2">
+            <a href="tel:+18005551234" class="flex items-center gap-2 text-slate-500 hover:text-white text-sm transition">
+              <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+              1-800-555-1234
+            </a>
+            <a href="mailto:hello@apexofchat.com" class="flex items-center gap-2 text-slate-500 hover:text-white text-sm transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              hello@apexofchat.com
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer bottom bar -->
+    <div class="border-t border-apex-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-slate-600 text-xs">
+          © 2026 Apex OF Chat Solutions, Inc. All rights reserved.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <a href="#" class="text-slate-600 hover:text-slate-400 text-xs transition">Privacy Policy</a>
+          <a href="#" class="text-slate-600 hover:text-slate-400 text-xs transition">Terms of Service</a>
+          <a href="#" class="text-slate-600 hover:text-slate-400 text-xs transition">Cookie Policy</a>
+          <a href="#" class="text-slate-600 hover:text-slate-400 text-xs transition">GDPR</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════
+       FLOATING CHAT WIDGET (UI only)
+  ═══════════════════════════════════════════════ -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3" id="chat-float-container">
+
+    <!-- Chat panel -->
+    <div id="chat-panel" class="chat-widget closed w-80 bg-[#111827] rounded-2xl overflow-hidden border border-apex-border">
+
+      <!-- Panel header -->
+      <div class="bg-gradient-to-r from-brand-700/60 to-brand-600/30 px-4 py-3.5 flex items-center gap-3 border-b border-apex-border">
+        <div class="relative">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center">
+            <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-green-400 border-2 border-[#111827] rounded-full"></span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-white font-semibold text-sm">Apex Chat Team</p>
+          <p class="text-brand-400 text-xs">Online — real human support</p>
+        </div>
+        <button id="close-chat" aria-label="Close chat" class="text-slate-500 hover:text-white transition p-1 rounded-lg hover:bg-white/5">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Messages area -->
+      <div id="widget-messages" class="p-4 space-y-3 h-56 overflow-y-auto scrollbar-thin">
+        <!-- Initial agent message -->
+        <div class="flex items-start gap-2">
+          <div class="w-6 h-6 rounded-full bg-brand-600/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i data-lucide="bot" class="w-3.5 h-3.5 text-brand-400"></i>
+          </div>
+          <div class="bg-slate-800 text-slate-200 text-xs px-3 py-2.5 rounded-xl rounded-tl-sm max-w-[220px] leading-relaxed">
+            👋 Hi! I'm your Apex Chat agent. How can I help you generate more leads today?
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick reply options -->
+      <div class="px-4 pb-3 flex flex-wrap gap-2" id="quick-replies">
+        <button class="quick-reply text-xs bg-slate-800 hover:bg-brand-500/20 border border-apex-border hover:border-brand-500/30 text-slate-300 hover:text-brand-300 px-3 py-1.5 rounded-lg transition">
+          💰 See Pricing
+        </button>
+        <button class="quick-reply text-xs bg-slate-800 hover:bg-brand-500/20 border border-apex-border hover:border-brand-500/30 text-slate-300 hover:text-brand-300 px-3 py-1.5 rounded-lg transition">
+          📅 Book a Demo
+        </button>
+        <button class="quick-reply text-xs bg-slate-800 hover:bg-brand-500/20 border border-apex-border hover:border-brand-500/30 text-slate-300 hover:text-brand-300 px-3 py-1.5 rounded-lg transition">
+          ❓ Learn More
+        </button>
+      </div>
+
+      <!-- Input -->
+      <div class="px-3 pb-3 flex gap-2">
+        <input id="widget-input" type="text" placeholder="Type a message..." maxlength="200"
+          class="flex-1 bg-slate-800 border border-apex-border rounded-xl px-3 py-2.5 text-white text-xs placeholder-slate-600 focus:outline-none focus:border-brand-500/40 transition" />
+        <button id="widget-send" aria-label="Send"
+          class="w-9 h-9 bg-brand-500 hover:bg-brand-400 rounded-xl flex items-center justify-center flex-shrink-0 transition">
+          <i data-lucide="send" class="w-3.5 h-3.5 text-white"></i>
+        </button>
+      </div>
+
+      <!-- Powered by -->
+      <div class="flex items-center justify-center gap-1.5 pb-3 text-slate-600 text-[10px]">
+        <i data-lucide="zap" class="w-3 h-3 text-brand-500/50"></i>
+        Powered by Apex OF Chat Solutions
+      </div>
+    </div>
+
+    <!-- Toggle button -->
+    <button
+      id="chat-toggle"
+      aria-label="Open chat"
+      class="w-14 h-14 btn-primary rounded-2xl flex items-center justify-center shadow-xl shadow-brand-500/40 relative group"
+    >
+      <i data-lucide="message-circle" class="w-6 h-6 text-white chat-icon-open transition-all"></i>
+      <i data-lucide="x" class="w-6 h-6 text-white chat-icon-close absolute hidden transition-all"></i>
+      <!-- Unread badge -->
+      <span id="unread-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 rounded-full text-white text-[10px] font-bold flex items-center justify-center animate-bounce">1</span>
+    </button>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════ -->
+  <script>
+    /* ─── Initialize Lucide icons ─── */
+    lucide.createIcons();
+
+    /* ─── Navbar scroll effect ─── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('shadow-xl', 'shadow-black/40');
+      } else {
+        navbar.classList.remove('shadow-xl', 'shadow-black/40');
+      }
+    });
+
+    /* ─── Mobile hamburger menu ─── */
+    const hamburger     = document.getElementById('hamburger');
+    const mobileMenu    = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    let menuOpen = false;
+
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      hamburgerIcon.setAttribute('data-lucide', menuOpen ? 'x' : 'menu');
+      lucide.createIcons(); // re-render icon
+    });
+
+    // Close on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+        hamburgerIcon.setAttribute('data-lucide', 'menu');
+        lucide.createIcons();
+      });
+    });
+
+    /* ─── Scroll-reveal with Animate.css ─── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          // Pick animation based on data attribute or default
+          const animation = el.dataset.animation || 'animate__fadeInUp';
+          el.classList.add('animate__animated', animation, 'animated');
+          revealObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    /* ─── Animated counter ─── */
+    function animateCounter(el, target, suffix, duration = 1500) {
+      const start = performance.now();
+      const update = (time) => {
+        const elapsed = time - start;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        el.textContent = current.toLocaleString() + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = target.toLocaleString() + suffix;
+      };
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          const suffix = el.dataset.suffix || '';
+          animateCounter(el, target, suffix);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-target]').forEach(el => {
+      counterObserver.observe(el);
+    });
+
+    /* ─── Floating chat widget ─── */
+    const chatPanel    = document.getElementById('chat-panel');
+    const chatToggle   = document.getElementById('chat-toggle');
+    const closeChat    = document.getElementById('close-chat');
+    const unreadBadge  = document.getElementById('unread-badge');
+    const widgetInput  = document.getElementById('widget-input');
+    const widgetSend   = document.getElementById('widget-send');
+    const widgetMsgs   = document.getElementById('widget-messages');
+    const quickReplies = document.getElementById('quick-replies');
+    let chatOpen = false;
+
+    // Simulated agent responses
+    const agentReplies = {
+      'See Pricing':  "Our plans start at $197/month with unlimited chats and 24/7 coverage. Would you like to see a full breakdown? 💼",
+      'Book a Demo':  "Awesome! Let me grab your email and we'll set up a 15-minute live demo with our team. What's the best email to reach you? 📅",
+      'Learn More':   "Apex Chat provides 24/7 Human-managed chat agents that qualify leads for your business. We typically see a 40% increase in lead generation within the first 30 days! 🚀",
+      'default':      "Thanks for reaching out! Our team will follow up within minutes. In the meantime, can I help you with pricing, a demo, or learning about our features?"
+    };
+
+    function toggleChat() {
+      chatOpen = !chatOpen;
+      chatPanel.classList.toggle('open', chatOpen);
+      chatPanel.classList.toggle('closed', !chatOpen);
+      if (chatOpen) {
+        unreadBadge.classList.add('hidden');
+        widgetInput.focus();
+        // Show close icon on toggle button
+        chatToggle.querySelector('.chat-icon-open').classList.add('hidden');
+        chatToggle.querySelector('.chat-icon-close').classList.remove('hidden');
+      } else {
+        chatToggle.querySelector('.chat-icon-open').classList.remove('hidden');
+        chatToggle.querySelector('.chat-icon-close').classList.add('hidden');
+      }
+    }
+
+    chatToggle.addEventListener('click', toggleChat);
+    closeChat.addEventListener('click', () => { chatOpen = true; toggleChat(); });
+
+    function addMessage(text, sender = 'user') {
+      const isAgent = sender === 'agent';
+      const wrapper = document.createElement('div');
+      wrapper.className = `flex items-start gap-2 ${isAgent ? '' : 'justify-end'}`;
+
+      if (isAgent) {
+        wrapper.innerHTML = `
+          <div class="w-6 h-6 rounded-full bg-brand-600/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i data-lucide="bot" class="w-3.5 h-3.5 text-brand-400"></i>
+          </div>
+          <div class="bg-slate-800 text-slate-200 text-xs px-3 py-2.5 rounded-xl rounded-tl-sm max-w-[220px] leading-relaxed">${text}</div>
+        `;
+      } else {
+        wrapper.innerHTML = `
+          <div class="bg-brand-600/80 text-white text-xs px-3 py-2.5 rounded-xl rounded-tr-sm max-w-[200px] leading-relaxed">${text}</div>
+          <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i>
+          </div>
+        `;
+      }
+
+      widgetMsgs.appendChild(wrapper);
+      lucide.createIcons();
+      widgetMsgs.scrollTop = widgetMsgs.scrollHeight;
+    }
+
+    function addTypingIndicator() {
+      const div = document.createElement('div');
+      div.id = 'typing-indicator';
+      div.className = 'flex items-center gap-2';
+      div.innerHTML = `
+        <div class="w-6 h-6 rounded-full bg-brand-600/30 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="bot" class="w-3.5 h-3.5 text-brand-400"></i>
+        </div>
+        <div class="bg-slate-800 px-3 py-2.5 rounded-xl rounded-tl-sm flex items-center gap-1">
+          <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+        </div>
+      `;
+      widgetMsgs.appendChild(div);
+      lucide.createIcons();
+      widgetMsgs.scrollTop = widgetMsgs.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('typing-indicator');
+      if (el) el.remove();
+    }
+
+    function sendMessage(text) {
+      if (!text.trim()) return;
+      addMessage(text, 'user');
+      widgetInput.value = '';
+
+      // Hide quick replies after first interaction
+      quickReplies.style.display = 'none';
+
+      // Simulate agent typing
+      addTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        const reply = agentReplies[text] || agentReplies['default'];
+        addMessage(reply, 'agent');
+      }, 1200 + Math.random() * 600);
+    }
+
+    widgetSend.addEventListener('click', () => sendMessage(widgetInput.value));
+    widgetInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendMessage(widgetInput.value);
+    });
+
+    // Quick reply buttons
+    document.querySelectorAll('.quick-reply').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.textContent.trim().replace(/^[^\w]+/, ''); // strip emoji
+        // Map to response key
+        const key = btn.textContent.includes('Pricing') ? 'See Pricing'
+                  : btn.textContent.includes('Demo') ? 'Book a Demo'
+                  : 'Learn More';
+        addMessage(btn.textContent.trim(), 'user');
+        quickReplies.style.display = 'none';
+        addTypingIndicator();
+        setTimeout(() => {
+          removeTypingIndicator();
+          addMessage(agentReplies[key], 'agent');
+        }, 1000 + Math.random() * 400);
+      });
+    });
+
+    /* ─── Smooth active nav link highlight ─── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('text-white');
+            link.classList.add('text-slate-400');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.classList.add('text-white');
+              link.classList.remove('text-slate-400');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(section => navObserver.observe(section));
+
+  </script>
+
+</body>
+</html>
